@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <svg class="landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1a2a35"/>
+          <stop offset="50%" stop-color="#243842"/>
+          <stop offset="100%" stop-color="#2d4a52"/>
+        </linearGradient>
+        <linearGradient id="mountain" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e3339"/>
+          <stop offset="100%" stop-color="#152830"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <!-- Mountains -->
+      <path d="M0 520 L200 320 L380 420 L520 280 L720 380 L900 260 L1100 340 L1280 220 L1440 380 L1440 900 L0 900 Z" fill="url(#mountain)" opacity="0.9"/>
+      <!-- Back trees -->
+      <g fill="#1a3038" opacity="0.7">
+        <path d="M80 520 L100 420 L120 520 Z"/><path d="M150 540 L175 430 L200 540 Z"/>
+        <path d="M250 530 L275 410 L300 530 Z"/><path d="M350 550 L380 440 L410 550 Z"/>
+        <path d="M1050 530 L1075 420 L1100 530 Z"/><path d="M1150 540 L1175 430 L1200 540 Z"/>
+        <path d="M1280 520 L1305 410 L1330 520 Z"/><path d="M1360 550 L1390 440 L1420 550 Z"/>
+      </g>
+      <!-- Mid trees -->
+      <g fill="#152830">
+        <path d="M40 580 L70 460 L100 580 Z"/><path d="M120 600 L155 470 L190 600 Z"/>
+        <path d="M220 590 L255 450 L290 590 Z"/><path d="M420 610 L460 480 L500 610 Z"/>
+        <path d="M900 600 L935 470 L970 600 Z"/><path d="M1000 590 L1035 460 L1070 590 Z"/>
+        <path d="M1180 610 L1220 480 L1260 610 Z"/><path d="M1320 590 L1360 460 L1400 590 Z"/>
+      </g>
+      <!-- Front trees -->
+      <g fill="#0f1f26">
+        <path d="M0 650 L35 500 L70 650 Z"/><path d="M180 680 L225 520 L270 680 Z"/>
+        <path d="M320 670 L370 510 L420 670 Z"/><path d="M550 690 L600 530 L650 690 Z"/>
+        <path d="M780 680 L830 520 L880 680 Z"/><path d="M1020 690 L1070 530 L1120 690 Z"/>
+        <path d="M1250 670 L1300 510 L1350 670 Z"/><path d="M1380 690 L1420 540 L1460 690 Z"/>
+      </g>
+      <!-- Deer -->
+      <g fill="#1a3038" transform="translate(180, 560)">
+        <ellipse cx="0" cy="30" rx="18" ry="10"/>
+        <path d="M-8 25 L-8 45 M8 25 L8 45 M-4 45 L-4 55 M4 45 L4 55"/>
+        <path d="M12 20 L22 5 M-5 15 L-12 0"/>
+        <circle cx="14" cy="18" r="3"/>
+      </g>
+      <!-- Bird -->
+      <path d="M320 180 Q340 170 360 180 Q340 190 320 180" fill="none" stroke="#2a4550" stroke-width="3"/>
+      <path d="M380 140 Q400 130 420 140" fill="none" stroke="#2a4550" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <main class="page">
+    <div class="login-card">
+      <h1 class="login-title">Login</h1>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input-row">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@mail.com"
+              autocomplete="email"
+              required
+            >
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 6L12 13 2 6"/>
+              </svg>
+            </span>
+          </div>
+          <span class="error-msg" id="emailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-row">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+              minlength="6"
+            >
+            <button type="button" class="input-icon toggle-password" id="togglePassword" aria-label="Show password">
+              <svg class="icon-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+              <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden>
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="error-msg" id="passwordError"></span>
+        </div>
+
+        <a href="#" class="forgot-link" id="forgotPassword">Forgot Password?</a>
+
+        <button type="submit" class="btn btn-primary" id="loginBtn">Login</button>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <button type="button" class="btn btn-apple" id="appleLogin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+          Login with Apple
+        </button>
+
+        <button type="button" class="btn btn-facebook" id="facebookLogin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Login with Facebook
+        </button>
+      </form>
+
+      <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
